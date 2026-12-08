@@ -72,7 +72,7 @@ Máy không chạy được 3D thì trang tự dùng ảnh phẳng.
 - Không ghi "tim mạch", "tăng chiều cao", "brain health": không có trong công dụng đã công bố.
 - Luôn giữ câu "Thực phẩm này không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh".
 - Nhãn trên lọ 3D là mẫu nhãn trong hồ sơ công bố, thân lọ là ảnh sản phẩm trên Polome.
-- **Lời khách** chép nguyên văn từ trang D3K2 của huongchatkids.com (đọc 08/12/2026), tên rút gọn. Không lấy lời có công dụng ngoài hồ sơ, như ngủ ngon, mọc răng, tăng chiều cao. Không thêm lời tự viết.
+- **Lời khách** chép nguyên văn từ trang D3K2 của huongchatkids.com (đọc 08/12/2026), tên rút gọn. Chủ shop xác nhận đây là đánh giá thật và không cần ghi nguồn trên trang (08/12/2026). Không lấy lời có công dụng ngoài hồ sơ, như ngủ ngon, mọc răng, tăng chiều cao. Không thêm lời tự viết.
 - **Điểm 5,0 từ 69 đánh giá** của D3K2 và **4,9 từ 156 đánh giá** của váng sữa canxi lấy từ dữ liệu Shopee của shop, ngày 21/09/2026. Chủ shop không muốn hiện tổng số lượt mua.
 - **Váng sữa canxi trong combo** (phần `#vang-sua`) ghi theo hồ sơ 3023/2024/ĐKSP: gói bột, trẻ trên 2 tuổi. Không ghi "hữu cơ", "từ 1 tuổi".
 - Font Be Vietnam Pro dùng giấy phép SIL Open Font License 1.1.
