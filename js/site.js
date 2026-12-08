@@ -27,7 +27,7 @@
 
   /* ---------- Chạm: ngón tay nhận ở pointerup, vì trình duyệt có lúc bỏ click ngay sau khi vuốt ---------- */
   const nut = () => { $('#hinh').setAttribute('d', chay ? 'M4 2h3.500v14H4zM10.500 2H14v14h-3.500z' : 'M4 2l11 7-11 7z'); $('#ngung').setAttribute('aria-label', chay ? 'Dừng tự xoay' : 'Cho tự xoay'); };
-  const lam = (el) => { const b = el.closest('button'); if (!b) return; const d = b.dataset; if (d.m) toi(+d.m); else if (d.ng) { const o = d.ng === 'be' ? 'lon' : 'be', v = kep(ng[d.ng] + +d.d, 0, 6); if (v + ng[o] > 0) ng[d.ng] = v; tinh(); } else if (d.g) { goi = +d.g; mua(); } else if (d.sl) { sl = kep(sl + +d.sl, 1, 20); mua(); } else if (b.id === 'ngung') { chay = !chay; dongHo = 0; nghiToi = 0; vach(0); choVach = true; nut(); } };
+  const lam = (el) => { const b = el.closest('button'); if (!b) return; const d = b.dataset; if (d.m) toi(+d.m); else if (d.ng) { const o = d.ng === 'be' ? 'lon' : 'be', v = kep(ng[d.ng] + +d.d, 0, 6); if (v + ng[o] > 0) ng[d.ng] = v; tinh(); } else if (d.g) { goi = +d.g; mua(); $('#bo').hidden = goi !== 2; } else if (d.sl) { sl = kep(sl + +d.sl, 1, 20); mua(); } else if (b.id === 'ngung') { chay = !chay; dongHo = 0; nghiToi = 0; vach(0); choVach = true; nut(); } };
   let xuong = null, vua = -1e4; document.addEventListener('pointerdown', (e) => { xuong = [e.clientX, e.clientY]; }); document.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse' && xuong && Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) < 10 && e.target.closest('button')) { vua = performance.now(); lam(e.target); } }); document.addEventListener('click', (e) => { if (performance.now() - vua > 700) lam(e.target); });
 
   /* ---------- Mua: trên polome.vn thì cho đúng gói vào giỏ rồi mở giỏ; nơi khác thì mở trang sản phẩm ---------- */
@@ -59,6 +59,6 @@
   const tat = (e) => { san = true; console.warn('Dùng ảnh phẳng thay lọ 3D', e || ''); html.classList.remove('co-3d'); lo = null; };
   try { lo = window.LO3D($('#c3')); if (lo) { $('#c3').addEventListener('webglcontextlost', (e) => { e.preventDefault(); tat(); }); lo.nap('img/lo.webp', RONG.matches ? 'img/nhan.webp' : 'img/nhan-nho.webp').then(() => { if (!lo) return; lo.thu({ ...tai(p), t: 0 }); requestAnimationFrame(() => { lo.ve({ ...tai(p), t: 0, ep: true }); html.classList.add('co-3d'); san = true; }); }).catch(tat); } else san = true; } catch (e) { tat(e); }
 
-  const dinh = $('#dinh'), thay = new Map(), q = new IntersectionObserver((L) => { L.forEach((e) => thay.set(e.target, e.isIntersecting)); const len = ![...thay.values()].some(Boolean); dinh.classList.toggle('len', len); dinh.inert = !len; }); [tu, $('#mua'), $('footer')].forEach((e) => q.observe(e));
+  const dinh = $('#dinh'), thay = new Map(), q = new IntersectionObserver((L) => { L.forEach((e) => thay.set(e.target, e.isIntersecting)); const len = ![...thay.values()].some(Boolean); dinh.classList.toggle('len', len); dinh.inert = !len; }); [tu, $('#mua'), $('#tu-van'), $('footer')].forEach((e) => q.observe(e));
   html.classList.add('co-js'); hien(); tinh(); mua(); nut(); requestAnimationFrame(khungHinh);
 })();

@@ -40,6 +40,13 @@ Nếu đặt ở đường dẫn khác, sửa `https://polome.vn/d3k2/` trong ph
 - **Ở nơi khác:** mở trang sản phẩm trên Polome.
 - Đổi thứ tự phân loại trên Polome thì phải sửa theo trong `js/site.js`.
 
+## Form để lại số và đánh giá
+
+- **Form "Gọi lại cho tôi"** gửi số tới cổng có sẵn của Polome: `POST /api/cskh/callback` với `{ phone, productId, page }`, giống nút "Để lại số, shop gọi lại tư vấn" trên trang sản phẩm. Trang này không lưu số ở đâu khác. Chỉ gửi khi trang nằm trên polome.vn; nơi khác form báo là bản xem thử.
+- **Đánh giá trên Polome** (`GET /api/cskh/reviews`) tự thêm vào phần lời khách khi có bài đã duyệt.
+- Nếu Polome có chính sách CSP hoặc đổi hai đường dẫn trên, sửa trong `js/tu-van.js`.
+- **Sau khi deploy, nhờ shop thử một số của mình** và xem yêu cầu có vào mục gọi lại trong quản trị không.
+
 ## Kiểm tra sau khi deploy
 
 - Vuốt ngang trên lọ hoặc phần thông tin: lọ xoay, thông tin đổi theo. Để yên: lọ tự quay chậm, khoảng 8 giây rưỡi sang một phần, vạch nhỏ dưới tên phần chạy dần. Nút tròn để dừng.
@@ -65,5 +72,7 @@ Máy không chạy được 3D thì trang tự dùng ảnh phẳng.
 - Không ghi "tim mạch", "tăng chiều cao", "brain health": không có trong công dụng đã công bố.
 - Luôn giữ câu "Thực phẩm này không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh".
 - Nhãn trên lọ 3D là mẫu nhãn trong hồ sơ công bố, thân lọ là ảnh sản phẩm trên Polome.
-- Chưa có đánh giá trên Polome nên trang không có phần đánh giá.
+- **Lời khách** chép nguyên văn từ trang D3K2 của huongchatkids.com (đọc 08/12/2026), tên rút gọn. Không lấy lời có công dụng ngoài hồ sơ, như ngủ ngon, mọc răng, tăng chiều cao. Không thêm lời tự viết.
+- **Điểm 5,0 từ 69 đánh giá** của D3K2 và **4,9 từ 156 đánh giá** của váng sữa canxi lấy từ dữ liệu Shopee của shop, ngày 21/09/2026. Chủ shop không muốn hiện tổng số lượt mua.
+- **Váng sữa canxi trong combo** (phần `#vang-sua`) ghi theo hồ sơ 3023/2024/ĐKSP: gói bột, trẻ trên 2 tuổi. Không ghi "hữu cơ", "từ 1 tuổi".
 - Font Be Vietnam Pro dùng giấy phép SIL Open Font License 1.1.
