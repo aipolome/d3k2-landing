@@ -42,7 +42,7 @@ Nếu đặt ở đường dẫn khác, sửa `https://polome.vn/d3k2/` trong ph
 
 ## Kiểm tra sau khi deploy
 
-- Vuốt ngang trên lọ hoặc phần thông tin: lọ xoay, thông tin đổi theo. Để yên khoảng 7 giây thì tự xoay, nút tròn để dừng.
+- Vuốt ngang trên lọ hoặc phần thông tin: lọ xoay, thông tin đổi theo. Để yên: lọ tự quay chậm, khoảng 8 giây rưỡi sang một phần, vạch nhỏ dưới tên phần chạy dần. Nút tròn để dừng.
 - Phần "Nhà mình dùng một lọ được bao lâu?": bấm cộng, trừ, số ngày đổi theo.
 - Bấm mua cả ba gói, xem giỏ có đúng gói, số lượng và giá.
 - Bấm "Xem hồ sơ" để chắc link PDF còn chạy.
@@ -50,10 +50,13 @@ Nếu đặt ở đường dẫn khác, sửa `https://polome.vn/d3k2/` trong ph
 
 Máy không chạy được 3D thì trang tự dùng ảnh phẳng.
 
+Độ nét của lọ 3D được chọn một lần lúc tải trang, không đổi giữa chừng. Đừng giảm độ nét dựa trên số hình mỗi giây: iPhone bật tiết kiệm pin luôn chạy 30 hình/giây dù máy khoẻ, và mỗi lần đổi độ nét khách sẽ thấy lọ nhảy.
+
 ## Sửa nội dung
 
 - **Giá:** sửa dòng `GIA` ở đầu `js/site.js`, rồi tìm giá cũ trong `index.html` (dạng `390.000₫` và `390000`).
 - **Chữ:** sửa trong `index.html`.
+- **Tốc độ tự quay:** `QUAY` và `DOC` (mili giây) trong `js/site.js`.
 - Sửa file CSS hoặc JS xong, tăng số `?v=` của file đó trong `index.html`.
 
 ## Lưu ý về nội dung

@@ -29,13 +29,16 @@ void main(){
   const P = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, V], [gl.FRAGMENT_SHADER, F]]) { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(P, x); } gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(P)); gl.useProgram(P);
   const U = (n) => gl.getUniformLocation(P, n), u = { L: U('L'), N: U('N'), k: U('k'), tam: U('tam'), xoay: U('xoay'), t: U('t'), tl: U('tl'), ganK: U('ganK'), cx: U('cx') }; gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const ia = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(ia); gl.vertexAttribPointer(ia, 2, gl.FLOAT, false, 0, 0);
   const dan = (im, i, lap) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, lap ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const e = gl.getExtension('EXT_texture_filter_anisotropic'); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 8); };
-  let W = 0, H = 0, tl = Math.min(devicePixelRatio || 1, 2.5), cham = 0, dem = 0;
+  let W = 0, H = 0, tl = Math.min(devicePixelRatio || 1, 2), cu = null; new ResizeObserver(() => { W = 0; }).observe(cv);
   return {
     async nap(a, b) { const L = await Promise.all([a, b].map(async (s) => { const i = new Image(); i.src = s; await i.decode(); return i; })); dan(L[0], 0, false); dan(L[1], 1, true); gl.uniform1i(u.L, 0); gl.uniform1i(u.N, 1); },
-    /* xoay: phần nhãn đang quay ra trước (0–1). gan: độ phóng. tam: điểm trên lọ nằm giữa khung (0–1 theo chiều cao lọ). cx: lọ đứng ở đâu theo chiều ngang (0–1) */
-    ve({ xoay, gan, tam, cx, t, dt }) {
-      if (cv.clientWidth !== W || cv.clientHeight !== H || cv.width !== Math.round(cv.clientWidth * tl)) { W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * tl); cv.height = Math.round(H * tl); gl.viewport(0, 0, cv.width, cv.height); }
-      if (dt) { cham += dt; if (++dem === 40) { if (cham / dem > 24 && tl > 1.2) tl = Math.max(1.2, tl - .4); dem = cham = 0; } }   // máy yếu thì tự giảm độ nét
+    /* Chọn độ nét một lần, trước khi lọ hiện ra: vẽ thử vài khung và đo. Không đổi độ nét giữa chừng, vì đổi là khách thấy lọ nhảy.
+       Cũng không dựa vào số hình mỗi giây: iPhone tiết kiệm pin luôn chạy 30 hình/giây dù máy khoẻ */
+    thu(s) { const m = new Uint8Array(4), do1 = () => { const t = performance.now(); this.ve({ ...s, ep: true }); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, m); return performance.now() - t; }; do1(); if (Math.min(do1(), do1(), do1()) > 26 && tl > 1.5) { tl = 1.5; W = 0; do1(); } },
+    /* Giống khung trước thì không vẽ lại, cho máy mát và đỡ tốn pin. xoay: phần nhãn đang quay ra trước (0–1). gan: độ phóng. tam: điểm trên lọ nằm giữa khung (0–1 theo chiều cao lọ). cx: lọ đứng ở đâu theo chiều ngang (0–1) */
+    ve({ xoay, gan, tam, cx, t, ep }) {
+      if (!W) { W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) { W = 0; return; } const w = Math.round(W * tl), h = Math.round(H * tl); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); ep = true; }
+      const khoa = xoay.toFixed(5) + gan.toFixed(4) + tam.toFixed(5) + cx.toFixed(5); if (!ep && khoa === cu) return; cu = khoa;
       const s = Math.min((H - 44) / 1390, W * .5 / 450) * gan; gl.uniform1f(u.cx, cx); gl.uniform2f(u.k, W, H); gl.uniform3f(u.tam, tam * 1378, H * .5 - 4, s); gl.uniform1f(u.xoay, xoay); gl.uniform1f(u.t, t / 1000); gl.uniform1f(u.tl, tl); gl.uniform1f(u.ganK, Math.min(1, Math.max(0, gan - 1))); gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };
