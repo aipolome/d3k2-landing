@@ -7,7 +7,7 @@ Trang bán Pure Vitality Vitamin D3 with K2 + NZ Apple trên polome.vn. Vuốt �
 ## Lấy code
 
 ```bash
-git clone https://github.com/qanh140303-design/d3k2-landing.git d3k2
+git clone https://github.com/aipolome/d3k2-landing.git d3k2
 ```
 
 Hoặc trên GitHub: bấm **Code**, chọn **Download ZIP**.
