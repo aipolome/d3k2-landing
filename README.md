@@ -2,7 +2,7 @@
 
 Trang bán Pure Vitality Vitamin D3 with K2 + NZ Apple trên polome.vn. Vuốt để xoay lọ 3D, mỗi mặt hiện một nhóm thông tin: công dụng, cách dùng, thời gian, thành phần.
 
-Đây là **trang tĩnh**: HTML, CSS, JavaScript và ảnh, dưới 1 MB. Không cần build, không có máy chủ, không dùng thư viện ngoài.
+Đây là **trang tĩnh**: HTML, CSS, JavaScript và ảnh, dưới 1 MB, cộng một video 10 MB chỉ tải khi khách bấm. Không cần build, không có máy chủ, không dùng thư viện ngoài.
 
 ## Lấy code
 
@@ -16,7 +16,7 @@ Hoặc trên GitHub: bấm **Code**, chọn **Download ZIP**.
 
 Đường dẫn dự kiến: **https://polome.vn/d3k2/**
 
-1. Chép `index.html`, `css/`, `js/`, `img/`, `fonts/` vào thư mục `d3k2` trong thư mục file tĩnh của web Polome.
+1. Chép `index.html`, `css/`, `js/`, `img/`, `fonts/`, `video/` vào thư mục `d3k2` trong thư mục file tĩnh của web Polome.
 2. Đường dẫn phải có dấu `/` ở cuối, vì trang dùng đường dẫn tương đối.
 
 Express (đặt trước route 404):
@@ -53,6 +53,7 @@ Nếu đặt ở đường dẫn khác, sửa `https://polome.vn/d3k2/` trong ph
 - Phần "Nhà mình dùng một lọ được bao lâu?": bấm cộng, trừ, số ngày đổi theo.
 - Bấm mua cả ba gói, xem giỏ có đúng gói, số lượng và giá.
 - Bấm "Xem hồ sơ" để chắc link PDF còn chạy.
+- Bấm phát video chị Hương trên iPhone: video chạy ngay trong trang, có tiếng, tua được. Không tua được thì máy chủ chưa hỗ trợ HTTP Range cho file `.mp4`.
 - Dán link vào Zalo hoặc Facebook để xem ảnh xem trước.
 
 Máy không chạy được 3D thì trang tự dùng ảnh phẳng.
@@ -75,4 +76,7 @@ Máy không chạy được 3D thì trang tự dùng ảnh phẳng.
 - **Lời khách** chép nguyên văn từ trang D3K2 của huongchatkids.com (đọc 08/12/2026), tên rút gọn. Chủ shop xác nhận đây là đánh giá thật và không cần ghi nguồn trên trang (08/12/2026). Không lấy lời có công dụng ngoài hồ sơ, như ngủ ngon, mọc răng, tăng chiều cao. Không thêm lời tự viết.
 - **Điểm 5,0 từ 69 đánh giá** của D3K2 và **4,9 từ 156 đánh giá** của váng sữa canxi lấy từ dữ liệu Shopee của shop, ngày 21/09/2026. Chủ shop không muốn hiện tổng số lượt mua.
 - **Váng sữa canxi trong combo** (phần `#vang-sua`) ghi theo hồ sơ 3023/2024/ĐKSP: gói bột, trẻ trên 2 tuổi. Không ghi "hữu cơ", "từ 1 tuổi".
+- **Video chị Hương** (phần `#video`, file `video/chi-huong-d3k2.mp4`) cắt từ "vd chi huong d3k2.mp4" chủ shop gửi trên Drive ngày 09/12/2026 (https://drive.google.com/file/d/1joTxFpMrjtqtMV-8aQD2wI4iPx5eZYcm/view). Giữ các đoạn 0:00–0:29, 0:36–1:38, 1:50–1:57, 2:02–2:10, 2:17–2:21 của bản gốc. Đã bỏ các đoạn nói "tim mạch", "phát triển chiều cao", "không một đồng quảng cáo" và tên shop khác. Chủ shop chọn cắt ngày 09/12/2026. Video chỉ tải khi khách bấm (`preload="none"`), không tính vào tải lần đầu.
+- Trong video, chị Hương nói "ông bà 1 giọt" và nhắc ý "nhiều bố mẹ nghĩ chỉ dùng cho sơ sinh"; chú thích dưới video ghi lại đúng liều 0,5ml và tuổi từ 1 tuổi.
+- Các video chị Hương về men sysy + D3K2, canxi + D3K2 + men sysy và váng sữa canxi **không dùng** cho trang này: phần lớn nói tăng chiều cao, tăng cân, tim mạch, "hữu cơ" hoặc liều 2 gói/ngày, khác hồ sơ công bố.
 - Font Be Vietnam Pro dùng giấy phép SIL Open Font License 1.1.
